@@ -83,8 +83,8 @@ const VISIBILITY = [
 
 export default function PrivacyPage() {
   return (
-    <main className="relative min-h-screen">
-      <header className="border-b border-white/5">
+    <main className="relative flex h-dvh flex-col overflow-hidden">
+      <header className="shrink-0 border-b border-white/5">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-4">
           <Link
             href="/"
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
         </div>
       </header>
 
-      <article className="mx-auto w-full max-w-3xl px-5 py-12">
+      <article className="scroll-area mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-5 py-8">
         <h1 className="font-display text-4xl text-amber-100 sm:text-5xl">
           Privacy &amp; data
         </h1>

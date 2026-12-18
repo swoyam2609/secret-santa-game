@@ -84,7 +84,7 @@ export function GiftScene() {
   return (
     <div
       ref={ref}
-      className="relative mx-auto flex h-[360px] w-full max-w-[520px] items-center justify-center [perspective:1200px] sm:h-[440px]"
+      className="relative mx-auto flex h-[250px] w-full max-w-[460px] items-center justify-center [perspective:1200px] sm:h-[310px]"
     >
       <div className="absolute h-72 w-72 rounded-full bg-red-500/20 blur-[90px]" />
 

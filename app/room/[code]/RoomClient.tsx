@@ -130,8 +130,8 @@ export default function RoomClient({ code }: { code: string }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="border-b border-zinc-800">
+    <div className="flex h-dvh flex-col overflow-hidden">
+      <header className="shrink-0 border-b border-zinc-800">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-3">
           <Link href="/" className="flex items-center gap-2">
             <span className="text-xl">🎅</span>
@@ -152,8 +152,8 @@ export default function RoomClient({ code }: { code: string }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <div className="mb-6 flex items-start justify-between gap-4">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col overflow-hidden px-4 py-4">
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">
               {state.me ? `Hey, ${state.me.name}` : "Join the room"}
@@ -174,30 +174,32 @@ export default function RoomClient({ code }: { code: string }) {
         </div>
 
         {copied && (
-          <p className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
+          <p className="mb-3 shrink-0 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
             Invite link copied
           </p>
         )}
 
-        {!state.me ? (
-          <JoinCard code={state.room.code} onJoined={load} />
-        ) : (
-          <>
-            {state.room.status === "lobby" && (
-              <Lobby state={state} onChanged={load} />
-            )}
-            {state.room.status === "submitting" && (
-              <SubmitGifts state={state} onChanged={load} />
-            )}
-            {state.room.status === "claiming" && (
-              <ClaimBoard state={state} onChanged={load} />
-            )}
-            {state.room.status === "revealed" && <Reveal state={state} />}
-          </>
-        )}
+        <div className="scroll-area min-h-0 flex-1 overflow-y-auto pr-1">
+          {!state.me ? (
+            <JoinCard code={state.room.code} onJoined={load} />
+          ) : (
+            <>
+              {state.room.status === "lobby" && (
+                <Lobby state={state} onChanged={load} />
+              )}
+              {state.room.status === "submitting" && (
+                <SubmitGifts state={state} onChanged={load} />
+              )}
+              {state.room.status === "claiming" && (
+                <ClaimBoard state={state} onChanged={load} />
+              )}
+              {state.room.status === "revealed" && <Reveal state={state} />}
+            </>
+          )}
+        </div>
       </main>
 
-      <footer className="border-t border-white/5 py-4 text-center text-[11px] text-zinc-500">
+      <footer className="shrink-0 border-t border-white/5 py-3 text-center text-[11px] text-zinc-500">
         <Link
           href="/privacy"
           className="transition hover:text-amber-100"
