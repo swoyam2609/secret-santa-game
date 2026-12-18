@@ -1,14 +1,46 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Character } from "@/components/Characters";
 import type { RoomState } from "@/lib/types";
+
+const SWIPE_MIN = 48;
+
+function Chevron({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <path
+        d={dir === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ListIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <path
+        d="M4 6h16M4 12h16M4 18h16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export default function Reveal({ state }: { state: RoomState }) {
   const rows = useMemo(() => state.reveal ?? [], [state.reveal]);
   const players = state.players;
   const [step, setStep] = useState(0);
   const [showTable, setShowTable] = useState(false);
+  const drag = useRef({ x: 0, y: 0, active: false });
 
   const cards = useMemo(
     () =>
@@ -29,6 +61,22 @@ export default function Reveal({ state }: { state: RoomState }) {
 
   const current = cards[Math.min(step, cards.length - 1)];
   const last = step >= cards.length - 1;
+
+  const prev = useCallback(() => setStep((s) => Math.max(0, s - 1)), []);
+  const next = useCallback(
+    () => setStep((s) => Math.min(cards.length - 1, s + 1)),
+    [cards.length],
+  );
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (showTable) return;
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, showTable]);
 
   if (showTable) {
     return (
@@ -91,15 +139,39 @@ export default function Reveal({ state }: { state: RoomState }) {
           <p className="font-display text-3xl leading-none text-[#3b2a1c]">
             The big reveal
           </p>
-          <span className="font-mono text-sm text-[#8a6a44]">
-            {step + 1} / {cards.length}
-          </span>
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-sm text-[#8a6a44]">
+              {step + 1} / {cards.length}
+            </span>
+            <button
+              onClick={() => setShowTable(true)}
+              className="font-serif text-[11px] uppercase tracking-[0.18em] text-[#8a6a44] underline decoration-dotted"
+            >
+              Full list
+            </button>
+          </div>
         </div>
 
         {current && (
           <div
             key={current.player.id}
-            className="flex min-h-0 flex-1 flex-col justify-center py-4"
+            onPointerDown={(e) => {
+              drag.current = { x: e.clientX, y: e.clientY, active: true };
+            }}
+            onPointerUp={(e) => {
+              if (!drag.current.active) return;
+              const dx = e.clientX - drag.current.x;
+              const dy = e.clientY - drag.current.y;
+              drag.current.active = false;
+              if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy)) return;
+              if (dx < 0) next();
+              else prev();
+            }}
+            onPointerCancel={() => {
+              drag.current.active = false;
+            }}
+            style={{ touchAction: "pan-y" }}
+            className="flex min-h-0 flex-1 cursor-grab flex-col justify-center py-4 active:cursor-grabbing"
           >
             <div className="grid gap-6 sm:grid-cols-[190px_1fr] sm:items-center">
               <div className="flex flex-col items-center">
@@ -170,13 +242,14 @@ export default function Reveal({ state }: { state: RoomState }) {
           </div>
         )}
 
-        <div className="mt-2 flex shrink-0 items-center justify-between gap-2">
+        <div className="mt-2 flex shrink-0 items-center justify-between gap-3">
           <button
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
+            onClick={prev}
             disabled={step === 0}
-            className="rounded-full border border-[#8a6a44]/40 px-4 py-2 font-serif text-[11px] uppercase tracking-[0.18em] text-[#5a3d22] transition hover:bg-[#8a6a44]/10 disabled:opacity-30"
+            aria-label="Previous player"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8a6a44]/40 text-[#5a3d22] transition hover:bg-[#8a6a44]/10 disabled:opacity-25"
           >
-            ← Back
+            <Chevron dir="left" />
           </button>
 
           <div className="flex items-center gap-1.5">
@@ -198,19 +271,25 @@ export default function Reveal({ state }: { state: RoomState }) {
           {last ? (
             <button
               onClick={() => setShowTable(true)}
-              className="seal-btn w-auto px-5 py-2 text-lg"
+              aria-label="Show the full list"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8a6a44]/40 text-[#5a3d22] transition hover:bg-[#8a6a44]/10"
             >
-              Full list
+              <ListIcon />
             </button>
           ) : (
             <button
-              onClick={() => setStep((s) => Math.min(cards.length - 1, s + 1))}
-              className="seal-btn w-auto px-5 py-2 text-lg"
+              onClick={next}
+              aria-label="Next player"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8a6a44]/40 text-[#5a3d22] transition hover:bg-[#8a6a44]/10"
             >
-              Next →
+              <Chevron dir="right" />
             </button>
           )}
         </div>
+
+        <p className="mt-2 shrink-0 text-center font-serif text-[9px] uppercase tracking-[0.22em] text-[#8a6a44]/60">
+          Swipe to move
+        </p>
       </div>
     </div>
   );
