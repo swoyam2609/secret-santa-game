@@ -28,6 +28,22 @@ Real-time Secret Santa party game. Create a room, share the code, everyone submi
 
 Import the repo on Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, deploy.
 
+## Rate limits
+
+Every RPC calls `enforce_rpc_limit` (fixed-window counters in `rate_limits`):
+
+| RPC | per user / min | per IP / min |
+|---|---|---|
+| `create_room` | 5 | 20 |
+| `join_room` | 10 | 40 |
+| `start_game` | 10 | 50 |
+| `submit_gifts` | 5 | 50 |
+| `claim_gift` | 30 | 120 |
+| `finish_game` | 10 | 50 |
+| `get_state` | 120 | 600 |
+
+Anonymous sign-ups are rate-limited by Supabase Auth (Authentication → Rate Limits).
+
 ## Rules
 
 - 2–10 players per room.
