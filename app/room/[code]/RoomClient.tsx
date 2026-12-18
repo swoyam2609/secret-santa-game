@@ -85,7 +85,7 @@ export default function RoomClient({ code }: { code: string }) {
       )
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "claims", filter: `room_id=eq.${roomId}` },
+        { event: "*", schema: "public", table: "claim_events", filter: `room_id=eq.${roomId}` },
         refresh,
       )
       .subscribe();

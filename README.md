@@ -20,7 +20,7 @@ Real-time Secret Santa party game. Create a room, share the code, everyone submi
 
 1. Create a Supabase project.
 2. Enable anonymous sign-ins: **Authentication → Sign In / Providers → Anonymous**.
-3. Run `supabase/migrations/0001_init.sql` in the SQL editor.
+3. Run every file in `supabase/migrations/` in order (or `supabase db push`).
 4. `cp .env.example .env.local` and fill in the project URL and anon key.
 5. `npm install && npm run dev`.
 
