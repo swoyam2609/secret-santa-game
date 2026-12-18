@@ -58,7 +58,7 @@ Real-time Secret Santa party game. Create a room, share the code, everyone submi
 
 ### Retention
 
-Rooms, players, gifts, and claims persist until deleted; there is no automatic expiry yet. Rate-limit rows are cleaned opportunistically after one hour.
+Rooms expire automatically after inactivity: 24 hours for a lobby or a finished game, 48 hours for a game in progress. Deleting a room cascades to its players, gifts, claims, and claim events. Rate-limit rows are removed after one hour, and anonymous users who never joined a room are removed after 7 days. A `pg_cron` job (`ss-cleanup`) runs `cleanup_expired()` every 15 minutes.
 
 ## Local setup
 

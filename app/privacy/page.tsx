@@ -211,10 +211,13 @@ export default function PrivacyPage() {
         <section className="mt-10">
           <h2 className="font-display text-2xl text-amber-100">Retention</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            Rooms, players, wishlists, and claims stay until they are deleted;
-            there is no automatic expiry yet. Rate-limit counters are cleaned up
-            after about an hour. Supabase and Vercel process the data as the
-            database and hosting providers.
+            Rooms expire automatically after inactivity: 24 hours for a lobby
+            or a finished game, 48 hours for a game in progress. Deleting a
+            room also removes its players, wishlists, claims, and claim events.
+            Rate-limit counters are removed after about an hour, and anonymous
+            users who never joined a room are removed after 7 days. A scheduled
+            database job runs every 15 minutes. Supabase and Vercel process the
+            data as the database and hosting providers.
           </p>
         </section>
 
