@@ -32,6 +32,38 @@ h2 {
   letter-spacing: -0.015em;
 }
 
+@keyframes char-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.char-bob {
+  animation: char-bob 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes char-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.char-blink {
+  animation: char-blink 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 @keyframes ss-snow {
   0% {
     transform: translate3d(0, -12vh, 0);

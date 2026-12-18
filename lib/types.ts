@@ -28,6 +28,7 @@ export interface RevealRow {
   gift_id: string;
   gift: string;
   owner: string;
+  owner_id: string;
   claimer: string | null;
   claimer_id: string | null;
   recipient: string | null;
