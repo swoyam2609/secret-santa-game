@@ -80,6 +80,12 @@ export class ChristmasMusic {
       return;
     }
     const ctx = new AudioContext();
+    // iOS only unlocks an AudioContext that starts a source inside the gesture.
+    const unlock = ctx.createBuffer(1, 1, 22050);
+    const src = ctx.createBufferSource();
+    src.buffer = unlock;
+    src.connect(ctx.destination);
+    src.start(0);
     await ctx.resume();
     const master = ctx.createGain();
     master.gain.value = 0.22;

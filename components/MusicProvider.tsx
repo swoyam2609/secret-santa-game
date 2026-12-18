@@ -58,13 +58,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       if (music.current?.playing) return;
       start();
     };
-    window.addEventListener("pointerdown", onGesture, true);
-    window.addEventListener("keydown", onGesture, true);
-    window.addEventListener("touchstart", onGesture, true);
+    const events = [
+      "pointerdown",
+      "pointerup",
+      "touchstart",
+      "touchend",
+      "click",
+      "keydown",
+    ] as const;
+    for (const e of events) window.addEventListener(e, onGesture, true);
     return () => {
-      window.removeEventListener("pointerdown", onGesture, true);
-      window.removeEventListener("keydown", onGesture, true);
-      window.removeEventListener("touchstart", onGesture, true);
+      for (const e of events) window.removeEventListener(e, onGesture, true);
     };
   }, [enabled, start]);
 

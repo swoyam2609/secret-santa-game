@@ -90,8 +90,8 @@ export function HomeClient() {
         </div>
       </header>
 
-      <section className="scroll-area relative z-10 mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center gap-6 overflow-y-auto px-5 pb-6 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:overflow-visible lg:pb-0">
-        <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+      <section className="scroll-area relative z-10 mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-start gap-5 overflow-y-auto px-5 pb-6 pt-4 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:overflow-visible lg:pb-0 lg:pt-0">
+        <div className="order-1 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <p className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/5 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-amber-200/80">
             🎄 A merry little gift exchange
           </p>
@@ -108,12 +108,12 @@ export function HomeClient() {
             <li>🤫 Secret wishlists</li>
             <li>✨ Live reveal</li>
           </ul>
-          <div className="mt-2 w-full max-w-[460px] lg:mt-4">
+          <div className="mt-2 hidden w-full max-w-[460px] lg:mt-4 lg:block">
             <GiftScene />
           </div>
         </div>
 
-        <div className="order-1 w-full max-w-md justify-self-center lg:order-2 lg:justify-self-end">
+        <div className="order-2 w-full max-w-md justify-self-center lg:order-2 lg:justify-self-end">
           <div className="paper-frame">
             <div className="paper">
               <div className="flex items-start justify-between gap-3">
