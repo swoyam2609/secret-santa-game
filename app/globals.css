@@ -11,6 +11,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-mountains);
+  --font-chalk: var(--font-caveat);
 }
 
 body {
@@ -103,6 +104,78 @@ body {
   }
 }
 
+@keyframes santa-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes santa-wave {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes santa-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes santa-pom {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes chalk-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.santa-bob {
+  animation: santa-bob 4s ease-in-out infinite;
+}
+
+.santa-wave {
+  transform-box: view-box;
+  transform-origin: 70px 176px;
+  animation: santa-wave 2.4s ease-in-out infinite;
+}
+
+.santa-blink {
+  transform-box: view-box;
+  transform-origin: 110px 92px;
+  animation: santa-blink 5s infinite;
+}
+
+.santa-pom {
+  transform-box: view-box;
+  transform-origin: 110px 20px;
+  animation: santa-pom 3s ease-in-out infinite;
+}
+
 @keyframes ss-twinkle {
   0%,
   100% {
@@ -126,7 +199,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ss-snowflake,
   .ss-float,
-  .ss-glow {
+  .ss-glow,
+  .santa-bob,
+  .santa-wave,
+  .santa-blink,
+  .santa-pom {
     animation: none !important;
   }
 }

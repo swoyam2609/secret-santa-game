@@ -1,31 +1,32 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Santa } from "@/components/Santa";
 
 const STEPS = [
   {
-    icon: "🎄",
     title: "Make a room",
     body: "Create a room and share the 6-letter code. Up to 10 players can join.",
+    chips: ["ABC123", "10 players"],
   },
   {
-    icon: "📝",
-    title: "Wishlists, in secret",
+    title: "Write your wishlist",
     body: "Everyone lists a few gift ideas. Nobody can see who wrote what.",
+    chips: ["🔒 secret", "2–5 ideas"],
   },
   {
-    icon: "🎁",
     title: "Gift it forward",
-    body: "Pick a gift and choose who receives it. Never your own, never twice.",
+    body: "Pick a gift, then choose who receives it. Never your own, never twice.",
+    chips: ["🎁 gift", "→", "Bob"],
   },
   {
-    icon: "✨",
-    title: "The reveal",
+    title: "The big reveal",
     body: "See who gifted what to whom — and who actually wanted it.",
+    chips: ["✨ reveal"],
   },
 ];
 
-const AUTO_MS = 3800;
+const AUTO_MS = 6500;
 
 export function HowToPlay({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0);
@@ -61,7 +62,7 @@ export function HowToPlay({ onDone }: { onDone: () => void }) {
 
   const flakes = useMemo(
     () =>
-      Array.from({ length: 30 }, (_, i) => {
+      Array.from({ length: 26 }, (_, i) => {
         const r = (n: number) => {
           const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
           return x - Math.floor(x);
@@ -83,22 +84,19 @@ export function HowToPlay({ onDone }: { onDone: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="How to play"
-      className="fixed inset-0 z-50 overflow-hidden bg-zinc-950"
+      className="fixed inset-0 z-50 overflow-hidden bg-[#04100b]"
     >
-      {/* progress */}
       <div className="absolute inset-x-0 top-0 z-20 h-[2px] bg-zinc-900">
         <div
           key={step}
-          className="h-full bg-gradient-to-r from-red-600 to-red-400"
+          className="h-full bg-gradient-to-r from-red-600 to-amber-400"
           style={{ animation: `ss-progress ${AUTO_MS}ms linear both` }}
         />
       </div>
 
-      {/* glow */}
       <div className="ss-glow pointer-events-none absolute left-1/2 top-1/3 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-600/10 blur-[120px]" />
-      <div className="ss-glow pointer-events-none absolute left-1/2 top-1/3 h-[32vmax] w-[32vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500/10 blur-[80px]" />
+      <div className="ss-glow pointer-events-none absolute left-1/2 top-1/3 h-[32vmax] w-[32vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/10 blur-[80px]" />
 
-      {/* snow */}
       {flakes.map((f, i) => (
         <span
           key={i}
@@ -116,53 +114,66 @@ export function HowToPlay({ onDone }: { onDone: () => void }) {
         />
       ))}
 
-      {/* brand */}
-      <div className="absolute left-5 top-5 z-10 flex items-center gap-2 text-sm font-semibold text-zinc-300">
-        <span className="text-lg">🎅</span> Secret Santa
+      <div className="absolute left-5 top-5 z-10 flex items-center gap-2 font-display text-lg text-amber-100">
+        <span className="text-xl">🎅</span> Secret Santa
       </div>
 
       <button
         onClick={onDone}
-        className="absolute right-5 top-5 z-10 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-xs font-medium text-zinc-400 backdrop-blur transition hover:border-zinc-600 hover:text-white"
+        className="absolute right-5 top-5 z-10 rounded-full border border-white/10 bg-black/30 px-4 py-2 text-xs font-medium text-zinc-300 backdrop-blur transition hover:border-amber-200/40 hover:text-amber-100"
       >
         Skip
       </button>
 
-      {/* stage */}
-      <div className="relative flex h-full flex-col items-center justify-center px-6">
-        <div
-          key={step}
-          className="flex max-w-md flex-col items-center text-center"
-          style={{ animation: "ss-step 600ms cubic-bezier(.2,.7,.2,1) both" }}
-        >
-          <div className="relative mb-8">
-            <div className="absolute inset-0 -m-8 rounded-full bg-red-500/15 blur-2xl" />
-            <div className="ss-float relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-zinc-800 bg-gradient-to-b from-zinc-800/80 to-zinc-900/80 text-6xl shadow-2xl ring-1 ring-white/5">
-              {STEPS[step].icon}
-            </div>
+      <div className="relative flex h-full flex-col items-center justify-center px-5 py-16">
+        <div className="grid w-full max-w-4xl items-center gap-4 sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)] sm:gap-8">
+          <div className="mx-auto h-40 w-32 sm:h-72 sm:w-56">
+            <Santa />
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-red-400">
-            Step {step + 1} of {STEPS.length}
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
-            {STEPS[step].title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            {STEPS[step].body}
-          </p>
+
+          <div className="rounded-2xl bg-gradient-to-b from-amber-800 to-amber-950 p-2.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)]">
+            <div
+              key={step}
+              className="relative overflow-hidden rounded-xl bg-[#0d2a1e] p-5 sm:p-7"
+            >
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,.07),transparent_55%)]" />
+              <p className="font-chalk text-sm text-amber-200/60">
+                Santa says · lesson {step + 1} of {STEPS.length}
+              </p>
+              <h2 className="mt-1 font-chalk text-3xl leading-tight text-amber-50 sm:text-4xl">
+                {STEPS[step].title}
+              </h2>
+              <p
+                className="mt-3 font-chalk text-lg leading-snug text-amber-100/80"
+                style={{ animation: "chalk-write 1.2s steps(26) both" }}
+              >
+                {STEPS[step].body}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {STEPS[step].chips.map((c) => (
+                  <span
+                    key={c}
+                    className="rounded-lg border border-dashed border-amber-100/25 px-2.5 py-1 font-chalk text-sm text-amber-100/70"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="mx-auto mt-1.5 h-2 w-24 rounded bg-amber-700/60" />
+          </div>
         </div>
 
-        {/* controls */}
-        <div className="absolute bottom-8 flex w-full max-w-md flex-col items-center gap-6 px-6">
+        <div className="mt-8 flex w-full max-w-md flex-col items-center gap-5">
           <div className="flex items-center gap-2">
             {STEPS.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setStep(i)}
-                aria-label={`Step ${i + 1}`}
+                aria-label={`Lesson ${i + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-500 ${
                   i === step
-                    ? "w-8 bg-red-500"
+                    ? "w-8 bg-amber-400"
                     : "w-1.5 bg-zinc-700 hover:bg-zinc-500"
                 }`}
               />
@@ -170,9 +181,9 @@ export function HowToPlay({ onDone }: { onDone: () => void }) {
           </div>
           <button
             onClick={() => (last ? onDone() : setStep((s) => s + 1))}
-            className="w-full rounded-xl bg-red-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-400"
+            className="w-full rounded-xl bg-gradient-to-b from-red-500 to-red-600 px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(239,68,68,.9)] transition hover:from-red-400 hover:to-red-500"
           >
-            {last ? "Let's play" : "Next"}
+            {last ? "Let's play" : "Next lesson"}
           </button>
         </div>
       </div>
