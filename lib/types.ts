@@ -6,6 +6,7 @@ export interface PlayerView {
   is_host: boolean;
   submitted: boolean;
   claimed: boolean;
+  claimed_count: number;
 }
 
 export interface PoolGift {
@@ -47,7 +48,8 @@ export interface RoomState {
     name: string;
     is_host: boolean;
     submitted: boolean;
-    claim: ClaimInfo | null;
+    claimed_count: number;
+    claims: ClaimInfo[];
   } | null;
   players: PlayerView[];
   pool: PoolGift[] | null;

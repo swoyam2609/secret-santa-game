@@ -4,49 +4,69 @@ import type { RoomState } from "@/lib/types";
 
 export default function Reveal({ state }: { state: RoomState }) {
   const rows = state.reveal ?? [];
-  const mine = rows.find((r) => r.claimer_id === state.me?.id);
+  const mine = rows.filter((r) => r.claimer_id === state.me?.id);
 
   return (
-    <div className="space-y-4">
-      {mine && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <p className="text-xs uppercase tracking-wider text-emerald-300/70">
-            You gifted
-          </p>
-          <p className="mt-1 text-lg font-semibold text-emerald-200">
-            {mine.gift}
-          </p>
-          <p className="mt-1 text-sm text-emerald-200/70">
-            to {mine.recipient ?? "—"}
-          </p>
-        </div>
-      )}
+    <div className="paper-frame">
+      <div className="paper">
+        <p className="font-display text-2xl leading-none text-[#3b2a1c]">
+          The big reveal
+        </p>
 
-      <div className="overflow-hidden rounded-2xl border border-zinc-800">
-        <table className="w-full text-sm">
-          <thead className="bg-zinc-900 text-left text-[10px] uppercase tracking-wider text-zinc-500">
-            <tr>
-              <th className="px-4 py-3 font-medium">Gift</th>
-              <th className="px-4 py-3 font-medium">Wanted by</th>
-              <th className="px-4 py-3 font-medium">Gifted by</th>
-              <th className="px-4 py-3 font-medium">To</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-800">
-            {rows.map((r) => (
-              <tr key={r.gift_id} className="bg-zinc-950/40">
-                <td className="px-4 py-3 text-zinc-200">{r.gift}</td>
-                <td className="px-4 py-3 text-zinc-300">{r.owner}</td>
-                <td className="px-4 py-3">
-                  {r.claimer ?? <span className="text-zinc-600">nobody</span>}
-                </td>
-                <td className="px-4 py-3">
-                  {r.recipient ?? <span className="text-zinc-600">—</span>}
-                </td>
+        {mine.length > 0 && (
+          <div className="mt-3 rounded-lg border border-dashed border-[#8a6a44]/40 p-3">
+            <p className="font-serif text-[9px] uppercase tracking-[0.2em] text-[#8a6a44]">
+              You gifted
+            </p>
+            <ul className="mt-1 space-y-1">
+              {mine.map((r) => (
+                <li
+                  key={r.gift_id}
+                  className="flex items-baseline justify-between gap-3 font-chalk text-lg text-[#3b2a1c]"
+                >
+                  <span>{r.gift}</span>
+                  <span className="text-[#8a6a44]">
+                    → {r.recipient ?? "—"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left">
+            <thead>
+              <tr className="border-b border-[#8a6a44]/40 font-serif text-[9px] uppercase tracking-[0.18em] text-[#8a6a44]">
+                <th className="py-2 pr-3 font-medium">Gift</th>
+                <th className="py-2 pr-3 font-medium">Wanted by</th>
+                <th className="py-2 pr-3 font-medium">Gifted by</th>
+                <th className="py-2 font-medium">To</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr
+                  key={r.gift_id}
+                  className="border-b border-dashed border-[#8a6a44]/20 font-chalk text-lg text-[#3b2a1c]"
+                >
+                  <td className="py-1.5 pr-3">{r.gift}</td>
+                  <td className="py-1.5 pr-3">{r.owner}</td>
+                  <td className="py-1.5 pr-3">
+                    {r.claimer ?? (
+                      <span className="text-[#8a6a44]/60">nobody</span>
+                    )}
+                  </td>
+                  <td className="py-1.5">
+                    {r.recipient ?? (
+                      <span className="text-[#8a6a44]/60">—</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

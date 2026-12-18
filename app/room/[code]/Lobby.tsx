@@ -31,51 +31,72 @@ export default function Lobby({
   const canStart = isHost && state.room.player_count >= 2;
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-2 sm:grid-cols-2">
-        {state.players.map((p) => (
-          <div
-            key={p.id}
-            className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-3 py-2.5"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-zinc-300">
-              {p.name.slice(0, 1).toUpperCase()}
-            </span>
-            <span className="text-sm">{p.name}</span>
-            {p.is_host && (
-              <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-300">
-                Host
-              </span>
-            )}
-            {state.me?.id === p.id && (
-              <span className="text-[10px] uppercase tracking-wide text-zinc-500">
-                you
-              </span>
-            )}
+    <div className="paper-frame">
+      <div className="paper">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-display text-2xl leading-none text-[#3b2a1c]">
+              Who&apos;s coming
+            </p>
+            <p className="mt-1 font-chalk text-lg text-[#8a6a44]">
+              {state.room.player_count} of 10 seats taken
+            </p>
           </div>
-        ))}
-      </div>
-
-      {error && <p className="text-sm text-red-400">{error}</p>}
-
-      {isHost ? (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
-          <p className="text-sm text-zinc-400">
-            {state.room.player_count < 2
-              ? "Share the room code — you need at least 2 players."
-              : `Ready when you are. ${state.room.player_count} players in.`}
-          </p>
-          <button
-            onClick={start}
-            disabled={!canStart || busy}
-            className="mt-3 w-full rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {busy ? "Starting…" : "Start game"}
-          </button>
+          <div className="paper-stamp">
+            🎄
+            <br />
+            {state.room.player_count}/10
+          </div>
         </div>
-      ) : (
-        <p className="text-sm text-zinc-500">Waiting for the host to start…</p>
-      )}
+
+        <ul className="mt-3 space-y-1">
+          {state.players.map((p) => (
+            <li
+              key={p.id}
+              className="flex items-baseline justify-between gap-3 border-b border-dashed border-[#8a6a44]/30 pb-1 font-chalk text-lg text-[#3b2a1c]"
+            >
+              <span>
+                {p.name}
+                {state.me?.id === p.id && (
+                  <span className="ml-2 font-serif text-[9px] uppercase tracking-[0.18em] text-[#8a6a44]">
+                    you
+                  </span>
+                )}
+              </span>
+              {p.is_host && (
+                <span className="font-serif text-[9px] uppercase tracking-[0.18em] text-[#b91c1c]">
+                  host
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {error && (
+          <p className="mt-3 font-chalk text-sm text-[#b91c1c]">{error}</p>
+        )}
+
+        {isHost ? (
+          <>
+            <p className="mt-3 font-chalk text-base text-[#8a6a44]">
+              {state.room.player_count < 2
+                ? "Share the room code — you need at least 2 players."
+                : `Ready when you are. ${state.room.player_count} players in.`}
+            </p>
+            <button
+              onClick={start}
+              disabled={!canStart || busy}
+              className="seal-btn mt-3"
+            >
+              {busy ? "Starting…" : "Start the game 🎅"}
+            </button>
+          </>
+        ) : (
+          <p className="mt-3 font-chalk text-base text-[#8a6a44]">
+            Waiting for the host to start…
+          </p>
+        )}
+      </div>
     </div>
   );
 }

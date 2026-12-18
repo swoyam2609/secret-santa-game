@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "Gift it forward",
-    body: "Pick a gift, then choose who receives it. Never your own, never twice.",
+    body: "Give one gift for each idea on your list — pick a gift, then choose who receives it.",
     chips: ["🎁 gift", "→", "Bob"],
   },
   {
