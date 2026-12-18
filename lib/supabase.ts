@@ -23,7 +23,15 @@ export function supabase(): SupabaseClient {
 export async function ensureSession() {
   const sb = supabase();
   const { data } = await sb.auth.getSession();
-  if (data.session) return data.session;
+
+  if (data.session) {
+    // A stored session can outlive its user (revoked or deleted). Validate it
+    // before trusting it, otherwise writes fail on auth.users foreign keys.
+    const { error } = await sb.auth.getUser();
+    if (!error) return data.session;
+    if (error.status !== 401 && error.status !== 403) return data.session;
+    await sb.auth.signOut();
+  }
 
   const { data: created, error } = await sb.auth.signInAnonymously();
   if (error) throw new Error(error.message);
