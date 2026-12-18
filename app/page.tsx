@@ -1,69 +1,159 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useStoredName } from "@/lib/name";
+import { ensureSession, rpc } from "@/lib/supabase";
+
+type Mode = "create" | "join";
 
 export default function Home() {
+  const router = useRouter();
+  const [name, setName] = useStoredName();
+  const [mode, setMode] = useState<Mode>("create");
+  const [gifts, setGifts] = useState(5);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const trimmed = name.trim();
+  const nameOk = trimmed.length >= 1 && trimmed.length <= 24;
+  const canGo = nameOk && (mode === "create" || code.length === 6);
+
+  async function go() {
+    if (!canGo || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await ensureSession();
+      setName(trimmed);
+      if (mode === "create") {
+        const res = await rpc<{ code: string }>("create_room", {
+          p_name: trimmed,
+          p_gifts_per_person: gifts,
+        });
+        router.push(`/room/${res.code}`);
+      } else {
+        const res = await rpc<{ code: string }>("join_room", {
+          p_code: code,
+          p_name: trimmed,
+        });
+        router.push(`/room/${res.code}`);
+      }
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="flex flex-1 items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md">
+        <div className="mb-8 text-center">
+          <div className="text-5xl">🎅</div>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight">Secret Santa</h1>
+          <p className="mt-2 text-sm text-zinc-400">
+            Anonymous wishlists. Real-time gift claiming.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 shadow-2xl">
+          <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+            Your name
+          </label>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={24}
+            placeholder="e.g. Swoyam"
+            className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950/60 px-3 py-2.5 text-sm outline-none transition placeholder:text-zinc-600 focus:border-red-500"
+          />
+
+          <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-zinc-950/60 p-1">
+            {(["create", "join"] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => setMode(m)}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  mode === m
+                    ? "bg-zinc-800 text-white shadow"
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                {m === "create" ? "Create room" : "Join room"}
+              </button>
+            ))}
+          </div>
+
+          {mode === "create" ? (
+            <div className="mt-5">
+              <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                Gift ideas per person
+              </label>
+              <div className="mt-2 flex gap-2">
+                {[2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => setGifts(n)}
+                    className={`h-10 flex-1 rounded-xl border text-sm font-semibold transition ${
+                      gifts === n
+                        ? "border-red-500 bg-red-500/10 text-red-300"
+                        : "border-zinc-700 text-zinc-400 hover:border-zinc-500"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-zinc-500">
+                Everyone submits this many ideas. Minimum 2 keeps claiming
+                deadlock-free.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-5">
+              <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                Room code
+              </label>
+              <input
+                value={code}
+                onChange={(e) =>
+                  setCode(
+                    e.target.value
+                      .toUpperCase()
+                      .replace(/[^A-Z0-9]/g, "")
+                      .slice(0, 6),
+                  )
+                }
+                placeholder="ABC123"
+                className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950/60 px-3 py-2.5 font-mono text-lg tracking-[0.35em] outline-none transition placeholder:tracking-[0.35em] placeholder:text-zinc-600 focus:border-red-500"
+              />
+            </div>
+          )}
+
+          {error && (
+            <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+              {error}
+            </p>
+          )}
+
+          <button
+            onClick={go}
+            disabled={!canGo || busy}
+            className="mt-5 w-full rounded-xl bg-red-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {busy
+              ? "One moment…"
+              : mode === "create"
+                ? "Create room"
+                : "Join room"}
+          </button>
         </div>
-      </main>
-    </div>
+
+        <p className="mt-6 text-center text-xs text-zinc-600">
+          No account needed — you get a private session on this device.
+        </p>
+      </div>
+    </main>
   );
 }
