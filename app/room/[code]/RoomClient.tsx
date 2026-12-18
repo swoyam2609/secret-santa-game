@@ -13,7 +13,7 @@ import Reveal from "./Reveal";
 const STATUS_LABEL: Record<RoomStatus, string> = {
   lobby: "Lobby",
   submitting: "Wishlists",
-  claiming: "Claiming",
+  claiming: "Gifting",
   revealed: "Revealed",
 };
 

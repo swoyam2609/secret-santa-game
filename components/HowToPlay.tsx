@@ -15,13 +15,13 @@ const STEPS = [
   },
   {
     icon: "🎁",
-    title: "Claim a gift",
-    body: "Pick one gift to give. Never your own, never twice — first come, first served.",
+    title: "Gift it forward",
+    body: "Pick a gift and choose who receives it. Never your own, never twice.",
   },
   {
     icon: "✨",
     title: "The reveal",
-    body: "When everyone has claimed, see who got what — and who wanted it.",
+    body: "See who gifted what to whom — and who actually wanted it.",
   },
 ];
 

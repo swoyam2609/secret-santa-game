@@ -70,7 +70,7 @@ export default function Home() {
           <div className="text-5xl">🎅</div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight">Secret Santa</h1>
           <p className="mt-2 text-sm text-zinc-400">
-            Anonymous wishlists. Real-time gift claiming.
+            Anonymous wishlists. Real-time gift giving.
           </p>
           <button
             onClick={() => setReplayIntro(true)}

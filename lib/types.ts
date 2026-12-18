@@ -16,12 +16,21 @@ export interface PoolGift {
   claimed_by_me: boolean;
 }
 
+export interface ClaimInfo {
+  gift_id: string;
+  gift: string;
+  recipient_id: string;
+  recipient: string;
+}
+
 export interface RevealRow {
   gift_id: string;
   gift: string;
   owner: string;
   claimer: string | null;
   claimer_id: string | null;
+  recipient: string | null;
+  recipient_id: string | null;
 }
 
 export interface RoomState {
@@ -38,7 +47,7 @@ export interface RoomState {
     name: string;
     is_host: boolean;
     submitted: boolean;
-    claimed_gift_id: string | null;
+    claim: ClaimInfo | null;
   } | null;
   players: PlayerView[];
   pool: PoolGift[] | null;

@@ -16,7 +16,9 @@ export default function Reveal({ state }: { state: RoomState }) {
           <p className="mt-1 text-lg font-semibold text-emerald-200">
             {mine.gift}
           </p>
-          <p className="mt-1 text-sm text-emerald-200/70">to {mine.owner}</p>
+          <p className="mt-1 text-sm text-emerald-200/70">
+            to {mine.recipient ?? "—"}
+          </p>
         </div>
       )}
 
@@ -27,6 +29,7 @@ export default function Reveal({ state }: { state: RoomState }) {
               <th className="px-4 py-3 font-medium">Gift</th>
               <th className="px-4 py-3 font-medium">Wanted by</th>
               <th className="px-4 py-3 font-medium">Gifted by</th>
+              <th className="px-4 py-3 font-medium">To</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-800">
@@ -35,9 +38,10 @@ export default function Reveal({ state }: { state: RoomState }) {
                 <td className="px-4 py-3 text-zinc-200">{r.gift}</td>
                 <td className="px-4 py-3 text-zinc-300">{r.owner}</td>
                 <td className="px-4 py-3">
-                  {r.claimer ?? (
-                    <span className="text-zinc-600">nobody</span>
-                  )}
+                  {r.claimer ?? <span className="text-zinc-600">nobody</span>}
+                </td>
+                <td className="px-4 py-3">
+                  {r.recipient ?? <span className="text-zinc-600">—</span>}
                 </td>
               </tr>
             ))}
