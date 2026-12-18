@@ -30,7 +30,7 @@ export interface RoomState {
     code: string;
     status: RoomStatus;
     gifts_per_person: number;
-    host_id: string;
+    host_id: string | null;
     player_count: number;
   };
   me: {
