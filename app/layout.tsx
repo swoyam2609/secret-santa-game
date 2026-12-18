@@ -6,6 +6,7 @@ import {
   Mountains_of_Christmas,
   Nunito,
 } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -17,6 +18,7 @@ const nunito = Nunito({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const mountains = Mountains_of_Christmas({
@@ -35,15 +37,33 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: "Secret Santa",
-  description: "Anonymous wishlists, real-time gift giving.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Secret Santa Generator — Free Virtual Gift Exchange",
+    template: `%s · ${SITE_NAME}`,
+  },
+  applicationName: SITE_NAME,
+  category: "games",
+  formatDetection: { telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#06120d",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

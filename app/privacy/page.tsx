@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GitHubLink } from "@/components/GitHubLink";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy & data — Secret Santa",
+export const metadata = pageMetadata({
+  title: "Privacy & data",
   description:
-    "What Secret Santa stores, who can see it, and why it is safe.",
-};
+    "What Secret Santa stores, who can see it, and how long rooms last. No accounts, no emails, no analytics, no tracking pixels.",
+  path: "/privacy",
+});
 
 const STORED = [
   {
@@ -228,10 +229,18 @@ export default function PrivacyPage() {
           >
             ← Back to the game
           </Link>
-          <GitHubLink
-            withLabel
-            className="text-sm text-zinc-400 hover:text-amber-100"
-          />
+          <div className="flex items-center gap-4">
+            <Link
+              href="/how-it-works"
+              className="text-sm text-zinc-400 transition hover:text-amber-100"
+            >
+              How it works
+            </Link>
+            <GitHubLink
+              withLabel
+              className="text-sm text-zinc-400 hover:text-amber-100"
+            />
+          </div>
         </div>
       </article>
     </main>
