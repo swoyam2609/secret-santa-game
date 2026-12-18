@@ -154,7 +154,11 @@ export default function RoomClient({ code }: { code: string }) {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col overflow-hidden px-4 py-4">
+      <main
+        className={`mx-auto flex w-full flex-1 flex-col overflow-hidden px-4 py-4 ${
+          state.room.status === "revealed" ? "max-w-5xl" : "max-w-3xl"
+        }`}
+      >
         <div className="mb-4 flex shrink-0 items-start justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">
