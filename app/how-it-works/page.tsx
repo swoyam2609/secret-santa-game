@@ -4,7 +4,7 @@ import { GitHubLink } from "@/components/GitHubLink";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "How the Secret Santa Generator Works",
+  title: "How the Secret Santa Game Works",
   description:
     "See how a free online Secret Santa works: create a room, share a 6-letter code, write anonymous wishlists, then gift it forward. No signup.",
   path: "/how-it-works",
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 const FAQ = [
   {
-    q: "Is the Secret Santa generator free?",
+    q: "Is the Secret Santa game free?",
     a: "Yes. Creating a room, joining, and the reveal are free. There is no paid tier, no ads, and no account.",
   },
   {
@@ -73,7 +73,7 @@ export default function HowItWorksPage() {
 
       <article className="scroll-area mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-5 py-8">
         <h1 className="font-display text-4xl text-amber-100 sm:text-5xl">
-          How the Secret Santa Generator Works
+          How the Secret Santa Game Works
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
           A free online Secret Santa for a virtual team, a family spread across
@@ -128,11 +128,12 @@ export default function HowItWorksPage() {
 
         <section className="mt-8">
           <h2 className="font-display text-2xl text-amber-100">
-            Secret Santa generator vs. a random name draw
+            Secret Santa game vs. a random name draw
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            A classic generator draws names and hides them. This game skips the
-            draw: the wishlist is the pool, and players decide who gets what.
+            A classic name draw picks a name for each person and hides it. This
+            game skips the draw: the wishlist is the pool, and players decide who
+            gets what.
             That means no deadlocks, no “I got myself”, and a reveal that shows
             both the gift and the person who actually wanted it.
           </p>

@@ -96,7 +96,7 @@ export function HomeClient() {
             🎄 A merry little gift exchange
           </p>
           <h1 className="mt-3 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-300 bg-clip-text font-display text-4xl leading-[0.95] text-transparent sm:text-5xl lg:text-6xl">
-            Secret Santa Generator
+            Secret Santa Game
           </h1>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-300/90">
             Anonymous wishlists, real-time gift giving. No random name draw —

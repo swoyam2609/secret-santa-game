@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Secret Santa Generator — a wrapped red gift under a Christmas tree on a dark green background";
+  "Secret Santa Game — a wrapped red gift under a Christmas tree on a dark green background";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -62,7 +62,7 @@ export default function Image() {
           }}
         >
           <span>Secret Santa</span>
-          <span>Generator</span>
+          <span>Game</span>
         </div>
         <div
           style={{

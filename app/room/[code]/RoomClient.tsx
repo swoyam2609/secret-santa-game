@@ -9,6 +9,7 @@ import Lobby from "./Lobby";
 import SubmitGifts from "./SubmitGifts";
 import ClaimBoard from "./ClaimBoard";
 import Reveal from "./Reveal";
+import { MusicToggle } from "@/components/MusicToggle";
 
 const STATUS_LABEL: Record<RoomStatus, string> = {
   lobby: "Lobby",
@@ -138,6 +139,7 @@ export default function RoomClient({ code }: { code: string }) {
             <span className="font-display text-lg">Secret Santa</span>
           </Link>
           <div className="flex items-center gap-2">
+            <MusicToggle />
             <button
               onClick={copyLink}
               title="Copy invite link"

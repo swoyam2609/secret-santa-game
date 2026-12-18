@@ -2,7 +2,7 @@ import { HomeClient } from "@/components/HomeClient";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: { absolute: "Secret Santa Generator — Free Virtual Gift Exchange" },
+  title: { absolute: "Secret Santa Game — Free Virtual Gift Exchange" },
   description:
     "Create a free Secret Santa room, share a 6-letter code, and swap anonymous wishlists. Up to 10 players, no signup, live reveal.",
   path: "/",
@@ -15,7 +15,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Secret Santa",
-      alternateName: "Secret Santa Generator",
+      alternateName: "Secret Santa Game",
       url: `${SITE_URL}/`,
       inLanguage: "en",
     },
@@ -23,7 +23,7 @@ const jsonLd = {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/#app`,
       name: "Secret Santa",
-      alternateName: "Secret Santa Generator",
+      alternateName: "Secret Santa Game",
       url: `${SITE_URL}/`,
       description:
         "A free Secret Santa gift exchange with anonymous wishlists. Create a room, share a 6-letter code, and reveal who gifted what to whom.",

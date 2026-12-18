@@ -71,11 +71,14 @@ export class ChristmasMusic {
   }
 
   get playing() {
-    return this.ctx !== null;
+    return this.ctx?.state === "running";
   }
 
   async start() {
-    if (this.ctx) return;
+    if (this.ctx) {
+      if (this.ctx.state !== "running") await this.ctx.resume();
+      return;
+    }
     const ctx = new AudioContext();
     await ctx.resume();
     const master = ctx.createGain();
