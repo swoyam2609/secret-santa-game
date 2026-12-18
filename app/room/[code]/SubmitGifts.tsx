@@ -89,35 +89,46 @@ export default function SubmitGifts({
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-      <p className="text-sm text-zinc-400">
-        List {count} things you would love to receive. Nobody will know who
-        wrote what.
-      </p>
-      <div className="mt-4 space-y-2">
-        {texts.map((t, i) => (
-          <input
-            key={i}
-            value={t}
-            maxLength={80}
-            onChange={(e) =>
-              setTexts((prev) =>
-                prev.map((v, idx) => (idx === i ? e.target.value : v)),
-              )
-            }
-            placeholder={`Gift idea ${i + 1}`}
-            className="w-full rounded-xl border border-zinc-700 bg-zinc-950/60 px-3 py-2.5 text-sm outline-none transition placeholder:text-zinc-600 focus:border-red-500"
-          />
-        ))}
+    <div className="paper-frame">
+      <div className="paper">
+        <p className="font-display text-2xl leading-none text-[#3b2a1c]">
+          My wishlist
+        </p>
+        <p className="mt-1 font-chalk text-lg leading-snug text-[#8a6a44]">
+          List {count} things you would love. Nobody will know who wrote what.
+        </p>
+
+        <div className="mt-2">
+          {texts.map((t, i) => (
+            <div key={i}>
+              <label className="ink-label">Idea {i + 1}</label>
+              <input
+                value={t}
+                maxLength={80}
+                onChange={(e) =>
+                  setTexts((prev) =>
+                    prev.map((v, idx) => (idx === i ? e.target.value : v)),
+                  )
+                }
+                placeholder={`Gift idea ${i + 1}`}
+                className="ink-input"
+              />
+            </div>
+          ))}
+        </div>
+
+        {error && (
+          <p className="mt-3 font-chalk text-sm text-[#b91c1c]">{error}</p>
+        )}
+
+        <button
+          onClick={submit}
+          disabled={busy || texts.some((t) => !t.trim())}
+          className="seal-btn mt-5"
+        >
+          {busy ? "Sealing…" : "Seal my list 🕯"}
+        </button>
       </div>
-      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
-      <button
-        onClick={submit}
-        disabled={busy || texts.some((t) => !t.trim())}
-        className="mt-4 w-full rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-40"
-      >
-        {busy ? "Submitting…" : "Submit wishlist"}
-      </button>
     </div>
   );
 }

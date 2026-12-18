@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import {
   Caveat,
-  Geist,
+  Cormorant_Garamond,
   Geist_Mono,
   Mountains_of_Christmas,
+  Nunito,
 } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -29,6 +31,12 @@ const caveat = Caveat({
   weight: ["400", "600"],
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
+
 export const metadata: Metadata = {
   title: "Secret Santa",
   description: "Anonymous wishlists, real-time gift giving.",
@@ -42,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${mountains.variable} ${caveat.variable} h-full antialiased`}
+      className={`${nunito.variable} ${geistMono.variable} ${mountains.variable} ${caveat.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="flex h-full flex-col overflow-hidden bg-zinc-950 text-zinc-100">
         {children}
