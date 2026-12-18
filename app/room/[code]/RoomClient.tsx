@@ -196,6 +196,15 @@ export default function RoomClient({ code }: { code: string }) {
           </>
         )}
       </main>
+
+      <footer className="border-t border-white/5 py-4 text-center text-[11px] text-zinc-500">
+        <Link
+          href="/privacy"
+          className="transition hover:text-amber-100"
+        >
+          Privacy &amp; data
+        </Link>
+      </footer>
     </div>
   );
 }

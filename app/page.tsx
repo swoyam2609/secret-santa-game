@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GiftScene } from "@/components/GiftScene";
 import { HowToPlay } from "@/components/HowToPlay";
@@ -231,7 +232,13 @@ export default function Home() {
       </section>
 
       <footer className="relative z-10 border-t border-white/5 py-5 text-center text-[11px] text-zinc-500">
-        Made for a merry little Christmas · 🎄
+        Made for a merry little Christmas ·{" "}
+        <Link
+          href="/privacy"
+          className="underline-offset-4 transition hover:text-amber-100 hover:underline"
+        >
+          Privacy &amp; data
+        </Link>
       </footer>
 
       {showIntro && <HowToPlay onDone={dismissIntro} />}
