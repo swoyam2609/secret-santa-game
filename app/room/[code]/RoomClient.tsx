@@ -135,7 +135,7 @@ export default function RoomClient({ code }: { code: string }) {
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-3">
           <Link href="/" className="flex items-center gap-2">
             <span className="text-xl">🎅</span>
-            <span className="text-sm font-semibold">Secret Santa</span>
+            <span className="font-display text-lg">Secret Santa</span>
           </Link>
           <div className="flex items-center gap-2">
             <button
