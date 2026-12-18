@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { HowToPlay } from "@/components/HowToPlay";
 import { useStoredName } from "@/lib/name";
 import { ensureSession, rpc } from "@/lib/supabase";
 
 type Mode = "create" | "join";
+
+const noopSubscribe = () => () => {};
 
 export default function Home() {
   const router = useRouter();
@@ -15,6 +18,20 @@ export default function Home() {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const seenIntro = useSyncExternalStore(
+    noopSubscribe,
+    () => localStorage.getItem("ss_intro_seen") === "1",
+    () => true,
+  );
+  const [dismissedIntro, setDismissedIntro] = useState(false);
+  const [replayIntro, setReplayIntro] = useState(false);
+  const showIntro = replayIntro || (!seenIntro && !dismissedIntro);
+
+  const dismissIntro = useCallback(() => {
+    localStorage.setItem("ss_intro_seen", "1");
+    setDismissedIntro(true);
+    setReplayIntro(false);
+  }, []);
 
   const trimmed = name.trim();
   const nameOk = trimmed.length >= 1 && trimmed.length <= 24;
@@ -55,6 +72,12 @@ export default function Home() {
           <p className="mt-2 text-sm text-zinc-400">
             Anonymous wishlists. Real-time gift claiming.
           </p>
+          <button
+            onClick={() => setReplayIntro(true)}
+            className="mt-3 text-xs font-medium text-zinc-500 underline-offset-4 transition hover:text-zinc-300 hover:underline"
+          >
+            How it works
+          </button>
         </div>
 
         <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 shadow-2xl">
@@ -154,6 +177,8 @@ export default function Home() {
           No account needed — you get a private session on this device.
         </p>
       </div>
+
+      {showIntro && <HowToPlay onDone={dismissIntro} />}
     </main>
   );
 }
