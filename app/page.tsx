@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GitHubLink } from "@/components/GitHubLink";
 import { GiftScene } from "@/components/GiftScene";
 import { HowToPlay } from "@/components/HowToPlay";
 import { MusicToggle } from "@/components/MusicToggle";
@@ -90,6 +91,7 @@ export default function Home() {
           >
             How it works
           </button>
+          <GitHubLink className="h-8 w-8 justify-center rounded-full border border-white/10 text-zinc-300 hover:border-amber-200/40 hover:text-amber-100" />
           <MusicToggle />
         </div>
       </header>
@@ -238,7 +240,12 @@ export default function Home() {
           className="underline-offset-4 transition hover:text-amber-100 hover:underline"
         >
           Privacy &amp; data
-        </Link>
+        </Link>{" "}
+        ·{" "}
+        <GitHubLink
+          withLabel
+          className="align-middle hover:text-amber-100"
+        />
       </footer>
 
       {showIntro && <HowToPlay onDone={dismissIntro} />}

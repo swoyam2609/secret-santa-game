@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GitHubLink } from "@/components/GitHubLink";
 
 export const metadata: Metadata = {
   title: "Privacy & data — Secret Santa",
@@ -217,13 +218,17 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <div className="mt-12 border-t border-white/5 pt-6">
+        <div className="mt-12 flex items-center justify-between border-t border-white/5 pt-6">
           <Link
             href="/"
             className="text-sm font-medium text-amber-200 underline-offset-4 hover:underline"
           >
             ← Back to the game
           </Link>
+          <GitHubLink
+            withLabel
+            className="text-sm text-zinc-400 hover:text-amber-100"
+          />
         </div>
       </article>
     </main>
